@@ -1,0 +1,14 @@
+# Copy to profiles.yml in this folder. git ignores profiles.yml.
+# dbt reads the DATABRICKS_ values from .env in the project root.
+# The host has no https:// prefix. Never paste the token into this file.
+investigator:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      catalog: workspace
+      schema: investigator_dev
+      threads: 1

@@ -2,7 +2,7 @@
 
 An AI agent that works out why a live London Underground dashboard has gone wrong, then drafts a fix for a person to approve.
 
-> **Status: in development.** The project structure is in place. The feed collector and data pipeline come next, and there are no results yet. This page will only report what has been built and measured.
+> **Status: in development.** The project structure is in place, and dbt can build and test a small table on Databricks. The feed collector comes next, and there are no results yet. This page will only report what has been built and measured.
 
 **Problem:** when a line disappears from a live dashboard, the cause could be a broken source feed, a broken pipeline, or trains that really have stopped. All three can look the same on screen, and a wrong guess wastes time.
 
@@ -27,6 +27,7 @@ The reasoning, failure modes and evaluation plan are in the [design](docs/design
 ## Progress
 
 - [x] Project structure and dependencies
+- [x] dbt connected to Databricks
 - [ ] Collect and record live arrivals
 - [ ] Load, clean and check the data with dbt on Databricks
 - [ ] Live arrivals page
@@ -37,9 +38,9 @@ The reasoning, failure modes and evaluation plan are in the [design](docs/design
 
 ## Stack
 
-**Set up so far:** Python 3.13, dbt
+**Set up so far:** Python 3.13, dbt, Databricks
 
-**Planned:** Databricks, FastAPI, React, TypeScript, Redis, Chroma, Gemini, Cloud Run
+**Planned:** FastAPI, React, TypeScript, Redis, Chroma, Gemini, Cloud Run
 
 ## Setup
 
@@ -53,9 +54,20 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install --group warehouse --group dev
 cp .env.example .env
+cp dbt/profiles.example.yml dbt/profiles.yml
 ```
 
-Then fill in `.env`, which git ignores. Never commit it. There is nothing to run yet.
+Then fill in `.env`, which git ignores. Never commit it. dbt needs `DATABRICKS_HOST` (without `https://`), `DATABRICKS_HTTP_PATH` and `DATABRICKS_TOKEN`, a Databricks access token.
+
+To check the connection, then build and test one small table:
+
+```sh
+cd dbt
+dbt debug
+dbt build
+```
+
+**If you see `CERTIFICATE_VERIFY_FAILED` on a Mac:** Python from python.org may have no trusted certificates yet. Open the Python 3.13 folder in Applications, run `Install Certificates.command`, then try again.
 
 ## Related project
 

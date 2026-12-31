@@ -1,0 +1,7 @@
+models:
+  - name: connection_check
+    description: One-row table that proves dbt can build and test on the warehouse.
+    columns:
+      - name: check_id
+        data_tests:
+          - not_null
