@@ -1,0 +1,5 @@
+{
+ "httpStatusCode": 500,
+ "httpStatus": "InternalServerError",
+ "message": "Made-up error for tests"
+}

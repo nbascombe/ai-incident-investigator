@@ -7,7 +7,7 @@ license = { file = "LICENSE" }
 # dbt-databricks lists support up to Python 3.13, so 3.14 is excluded for now.
 requires-python = ">=3.13,<3.14"
 
-# Install with: python -m pip install --group warehouse --group dev
+# Install with: python -m pip install --group collect --group warehouse --group dev
 # Main packages are pinned exactly. Their own dependencies are not locked.
 [dependency-groups]
 core = [
