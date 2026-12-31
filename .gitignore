@@ -1,0 +1,28 @@
+# Secrets and private notes
+.env
+*.local.md
+
+# Recorded TfL data
+recordings/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# dbt: connection details, sign-in state and generated files
+profiles.yml
+.user.yml
+target/
+dbt_packages/
+logs/
+
+# JavaScript
+node_modules/
+web/dist/
+
+# macOS
+.DS_Store
